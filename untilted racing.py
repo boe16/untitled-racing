@@ -252,8 +252,8 @@ def handle_collision(player_car, computer_car, game_info):
 run = True
 clock = pygame.time.Clock()
 images = [(GRASS, (0, 0)), (TRACK, (0, 0)), (FINISH, FINISH_POSITION), (TRACK_BORDER, (0,0))]
-player_car = PlayerCar(2, 2)
-computer_car = ComputerCar(1.5, 1.5, PATH)
+player_car = PlayerCar(3, 3)
+computer_car = ComputerCar(2, 2, PATH)
 game_info = GameInfo()
 
 while run:
@@ -277,6 +277,10 @@ while run:
         if event.type == pygame.QUIT:
             run = False
             break
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                run = False
+                break
       
 
   

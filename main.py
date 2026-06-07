@@ -14,8 +14,8 @@ FINISH = pygame.image.load(".vscode/finish.png")
 FINISH_MASK = pygame.mask.from_surface(FINISH)
 FINISH_POSITION = (130,250)
 
-PURPLE_CAR = scale_image (pygame.image.load(".vscode/purple-car.png"), 0.55)
-GREY_CAR = scale_image (pygame.image.load(".vscode/grey-car.png"), 0.55)
+RED_CAR = scale_image (pygame.image.load(".vscode/red-car.png"), 0.55)
+GREEN_CAR = scale_image (pygame.image.load(".vscode/green-car.png"), 0.55)
 
 WIDTH, HEIGHT = TRACK.get_width(), TRACK.get_height()
 WIN = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -24,12 +24,12 @@ pygame.display.set_caption("untilted racing !")
 pygame.init()
 MAIN_FONT = pygame.font.SysFont("comicsans", 44)
 
-FPS = 60
+FPS = 30
 PATH = (168, 127), (114, 76), (50, 136), (64, 488), (290, 724), (390, 673), (406, 515), (499, 471), (595, 552), (627, 717), (750, 630), (738, 481), (696, 375), (571, 366), (457, 369), (403, 306), (463, 261), (661, 264), (747, 174), (745, 124), (659, 69), (357, 69), (284, 145), (275, 390), (178, 373), (180, 246) 
 
 
 class GameInfo:
-    LEVEL = 10
+    LEVEL = 3
 
     def __init__(self, level=1):
         self.level = level
@@ -106,7 +106,7 @@ class AbstractCar:
         self.vel = 0
 
 class PlayerCar(AbstractCar):
-    IMG = PURPLE_CAR
+    IMG = RED_CAR
     START_POS = (180, 200)
 
     def reduce_speed(self):
@@ -118,7 +118,7 @@ class PlayerCar(AbstractCar):
         self.move()
 
 class ComputerCar(AbstractCar):
-    IMG = GREY_CAR
+    IMG = GREEN_CAR
     START_POS = (150, 200)
 
     def __init__(self, max_vel, rotation_vel, path = []):
@@ -133,7 +133,7 @@ class ComputerCar(AbstractCar):
            
     def draw(self, win):
             super().draw(win)
-            #self.draw_points(win)
+            self.draw_points(win)
 
     def calculate_angle(self):
         target_x, target_y = self.path[self.current_point]
@@ -252,8 +252,8 @@ def handle_collision(player_car, computer_car, game_info):
 run = True
 clock = pygame.time.Clock()
 images = [(GRASS, (0, 0)), (TRACK, (0, 0)), (FINISH, FINISH_POSITION), (TRACK_BORDER, (0,0))]
-player_car = PlayerCar(2, 2)
-computer_car = ComputerCar(1.5, 1.5, PATH)
+player_car = PlayerCar(3, 3)
+computer_car = ComputerCar(2, 2, PATH)
 game_info = GameInfo()
 
 while run:
@@ -277,6 +277,10 @@ while run:
         if event.type == pygame.QUIT:
             run = False
             break
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                run = False
+                break
       
 
   
